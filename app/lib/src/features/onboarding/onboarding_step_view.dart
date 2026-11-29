@@ -8,7 +8,6 @@ class OnboardingStepView extends StatelessWidget {
     required this.step,
     required this.onPrimaryAction,
     this.onSecondaryAction,
-    this.onBack,
     this.secondaryActionOutlined = false,
     super.key,
   });
@@ -16,7 +15,6 @@ class OnboardingStepView extends StatelessWidget {
   final OnboardingStep step;
   final VoidCallback onPrimaryAction;
   final VoidCallback? onSecondaryAction;
-  final VoidCallback? onBack;
   final bool secondaryActionOutlined;
 
   static const _buttonColor = Color(0xFF0D9488);
@@ -63,9 +61,14 @@ class OnboardingStepView extends StatelessWidget {
                           children: [
                             SizedBox(
                               height: artworkHeight,
-                              child: SvgPicture.asset(
-                                step.svgAssetPath,
-                                fit: BoxFit.contain,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  SvgPicture.asset(
+                                    step.svgAssetPath,
+                                    fit: BoxFit.contain,
+                                  ),
+                                ],
                               ),
                             ),
                             SizedBox(height: compact ? 10 : 16),
@@ -127,7 +130,7 @@ class OnboardingStepView extends StatelessWidget {
                       ),
                     ),
                     if (step.secondaryActionLabel != null &&
-                        (onBack != null || onSecondaryAction != null))
+                        onSecondaryAction != null)
                       Padding(
                         padding: EdgeInsets.only(
                           top: secondaryActionOutlined
@@ -137,7 +140,7 @@ class OnboardingStepView extends StatelessWidget {
                         child: Center(
                           child: secondaryActionOutlined
                               ? OutlinedButton(
-                                  onPressed: onBack ?? onSecondaryAction,
+                                  onPressed: onSecondaryAction,
                                   style: OutlinedButton.styleFrom(
                                     foregroundColor: Colors.black,
                                     backgroundColor: Colors.white,
@@ -152,7 +155,7 @@ class OnboardingStepView extends StatelessWidget {
                                   child: _secondaryLabel(compact),
                                 )
                               : TextButton(
-                                  onPressed: onBack ?? onSecondaryAction,
+                                  onPressed: onSecondaryAction,
                                   style: TextButton.styleFrom(
                                     foregroundColor: _mutedColor,
                                     minimumSize: Size.fromHeight(

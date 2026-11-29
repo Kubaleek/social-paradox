@@ -34,14 +34,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description: 'Sensor czuwa w tle i podpowiada tylko wtedy, gdy prosta czynność realnie poprawi Twoje samopoczucie. Zero zbędnych powiadomień.',
       svgAssetPath: 'assets/images/onboarding/step_2.svg',
       primaryActionLabel: 'Dalej',
-      secondaryActionLabel: 'Wróć',
     ),
     OnboardingStep(
       title: 'Krótko na oścież, zamiast wiecznego uchyłu',
       description: 'Szybkie wietrzenie wymienia 100% powietrza w kilka minut, a ściany i meble zachowują ciepło. Koniec z wyziębianiem pokoju zimą.',
       svgAssetPath: 'assets/images/onboarding/step_3.svg',
       primaryActionLabel: 'Dalej',
-      secondaryActionLabel: 'Wróć',
     ),
     OnboardingStep(
       title: 'Wszystko gotowe. Zacznijmy oddychać lepiej.',
@@ -82,42 +80,41 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     );
   }
 
-  void _handleBackAction() {
-    if (_currentIndex == 0) return;
-
-    _pageController.previousPage(
-      duration: const Duration(milliseconds: 280),
-      curve: Curves.easeOutCubic,
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: DecoratedBox(
-        decoration: const BoxDecoration(gradient: _backgroundGradient),
-        child: SafeArea(
-          child: PageView.builder(
-            controller: _pageController,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: _steps.length,
-            onPageChanged: (index) => setState(() => _currentIndex = index),
-            itemBuilder: (context, index) {
-              return OnboardingStepView(
-                step: _steps[index],
-                onPrimaryAction: _handlePrimaryAction,
-                onSecondaryAction: index == _steps.length - 1
-                    ? () {}
-                    : index == 0
-                    ? widget.onSkipToDemo
-                    : null,
-                onBack: index > 0 && index < _steps.length - 1
-                    ? _handleBackAction
-                    : null,
-                secondaryActionOutlined: index == _steps.length - 1,
-              );
-            },
+    return PopScope<Object?>(
+      canPop: _currentIndex == 0,
+      onPopInvokedWithResult: (didPop, result) {
+        if (!didPop && _currentIndex > 0 && _pageController.hasClients) {
+          _pageController.previousPage(
+            duration: const Duration(milliseconds: 280),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Colors.transparent,
+        body: DecoratedBox(
+          decoration: const BoxDecoration(gradient: _backgroundGradient),
+          child: SafeArea(
+            child: PageView.builder(
+              controller: _pageController,
+              physics: const NeverScrollableScrollPhysics(),
+              itemCount: _steps.length,
+              onPageChanged: (index) => setState(() => _currentIndex = index),
+              itemBuilder: (context, index) {
+                return OnboardingStepView(
+                  step: _steps[index],
+                  onPrimaryAction: _handlePrimaryAction,
+                  onSecondaryAction: index == _steps.length - 1
+                      ? () {}
+                      : index == 0
+                      ? widget.onSkipToDemo
+                      : null,
+                  secondaryActionOutlined: index == _steps.length - 1,
+                );
+              },
+            ),
           ),
         ),
       ),
