@@ -1,19 +1,10 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter/services.dart';
 
-void main() => runApp(const SocialParadoxApp());
+import 'src/app.dart';
 
-class SocialParadoxApp extends StatelessWidget {
-  const SocialParadoxApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Social Paradox',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      home: Scaffold(appBar: AppBar(title: const Text('Social Paradox'))),
-    );
-  }
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+  runApp(const App());
 }
