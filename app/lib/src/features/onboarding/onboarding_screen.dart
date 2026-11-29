@@ -62,6 +62,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     stops: [0, 0.42, 0.76, 1],
   );
 
+  static const pageDuration = Duration(milliseconds: 280);
+
   @override
   void dispose() {
     _pageController.dispose();
@@ -75,7 +77,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     }
 
     _pageController.nextPage(
-      duration: const Duration(milliseconds: 280),
+      duration: pageDuration,
       curve: Curves.easeOutCubic,
     );
   }
@@ -87,7 +89,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       onPopInvokedWithResult: (didPop, result) {
         if (!didPop && _currentIndex > 0 && _pageController.hasClients) {
           _pageController.previousPage(
-            duration: const Duration(milliseconds: 280),
+            duration: pageDuration,
             curve: Curves.easeOutCubic,
           );
         }
@@ -110,6 +112,12 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       ? () {}
                       : index == 0
                       ? widget.onSkipToDemo
+                      : null,
+                  onBack: index > 0
+                      ? () => _pageController.previousPage(
+                          duration: pageDuration,
+                          curve: Curves.easeOutCubic,
+                        )
                       : null,
                   secondaryActionOutlined: index == _steps.length - 1,
                 );

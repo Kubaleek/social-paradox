@@ -8,6 +8,7 @@ class OnboardingStepView extends StatelessWidget {
     required this.step,
     required this.onPrimaryAction,
     this.onSecondaryAction,
+    this.onBack,
     this.secondaryActionOutlined = false,
     super.key,
   });
@@ -15,6 +16,7 @@ class OnboardingStepView extends StatelessWidget {
   final OnboardingStep step;
   final VoidCallback onPrimaryAction;
   final VoidCallback? onSecondaryAction;
+  final VoidCallback? onBack;
   final bool secondaryActionOutlined;
 
   static const _buttonColor = Color(0xFF0D9488);
@@ -164,6 +166,25 @@ class OnboardingStepView extends StatelessWidget {
                                   ),
                                   child: _secondaryLabel(compact),
                                 ),
+                        ),
+                      ),
+                    if (onBack != null)
+                      Padding(
+                        padding: EdgeInsets.only(top: compact ? 2 : 4),
+                        child: TextButton(
+                          onPressed: onBack,
+                          style: TextButton.styleFrom(
+                            foregroundColor: _mutedColor,
+                            minimumSize: Size.fromHeight(compact ? 40 : 44),
+                          ),
+                          child: Text(
+                            'Wróć',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: compact ? 13 : 16,
+                              fontWeight: FontWeight.w500,
+                            ),
+                          ),
                         ),
                       ),
                   ],
