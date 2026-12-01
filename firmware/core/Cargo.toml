@@ -1,0 +1,14 @@
+[package]
+name = "co2-core"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.82"
+description = "Hardware-independent logic of the Social Paradox CO2 meter (no ESP-IDF, testable on the host)."
+publish = false
+
+[dependencies]
+embedded-hal = "1.0"
+log = "0.4"
+
+[dev-dependencies]
+embedded-hal-mock = { version = "0.11", default-features = false, features = ["eh1"] }
